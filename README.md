@@ -87,6 +87,8 @@ npm run dev   # http://localhost:3000
 - **Nachtzuordnung:** Eine Nacht zählt zum Datum des Aufwachens.
 - **Rate Limits:** WHOOP erlaubt 100 Requests/Minute, side2side drosselt entsprechend. Garmin-Abrufe werden gemäß den dokumentierten Range-Limits in Blöcke aufgeteilt.
 
+- **Nur lokal erreichbar:** Die App hat kein Login. Sie lauscht deshalb nur auf `localhost` und weist fremde Hosts und Anfragen anderer Webseiten ab. Erlaubt ist zusätzlich der Host aus `WHOOP_REDIRECT_URI`.
+
 ## Grenzen
 
 - WHOOP liefert über die API nur Zusammenfassungen, keine Pulsverläufe.

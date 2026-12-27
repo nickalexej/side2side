@@ -23,10 +23,10 @@ export function chunkDays(from: string, to: string, size: number): [string, stri
   return chunks;
 }
 
-/** Local calendar date of an ISO timestamp, given an offset like "+01:00". */
+/** Local calendar date of an ISO timestamp, given an offset like "+01:00" or "Z" (WHOOP documents both). */
 export function localDay(iso: string, offset: string): string {
   const sign = offset.startsWith("-") ? -1 : 1;
-  const [h, m] = offset.replace(/^[+-]/, "").split(":").map(Number);
+  const [h, m] = (offset === "Z" ? "+00:00" : offset).replace(/^[+-]/, "").split(":").map(Number);
   const ms = new Date(iso).getTime() + sign * (h * 60 + (m || 0)) * 60_000;
   return new Date(ms).toISOString().slice(0, 10);
 }

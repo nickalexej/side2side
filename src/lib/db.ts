@@ -110,9 +110,13 @@ export function db(): DatabaseSync {
 
 type Value = string | number | null;
 
-/** Upsert a row; columns are taken from the object keys. */
+const IDENTIFIER = /^[a-z][a-z0-9_]*$/;
+
+/** Upsert a row; columns are taken from the object keys, so anything but a plain identifier is refused. */
 export function upsert(table: string, row: Record<string, Value | undefined>) {
   const cols = Object.keys(row);
+  const invalid = [table, ...cols].find((name) => !IDENTIFIER.test(name));
+  if (invalid !== undefined) throw new Error("Ungültiger Tabellen- oder Spaltenname");
   const sql = `INSERT OR REPLACE INTO ${table} (${cols.join(",")}) VALUES (${cols.map(() => "?").join(",")})`;
   db()
     .prepare(sql)

@@ -3,15 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev --turbopack -H localhost",
     "build": "next build --turbopack",
-    "start": "next start",
+    "start": "next start -H localhost",
     "lint": "eslint",
     "demo:seed": "node scripts/seed-demo.mjs",
-    "demo": "npm run demo:seed && DEMO=1 DB_FILE=demo.db GARMIN_STRAP_IMPORTS=ZWIFT next dev --turbopack"
+    "demo": "npm run demo:seed && DEMO=1 DB_FILE=demo.db GARMIN_STRAP_IMPORTS=ZWIFT next dev --turbopack -H localhost"
   },
   "dependencies": {
-    "next": "15.5.4",
+    "next": "15.5.31",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "recharts": "^2.15.4"
@@ -23,7 +23,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "15.5.31",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

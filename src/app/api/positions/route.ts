@@ -16,6 +16,7 @@ export async function POST(req: Request) {
   if (!Array.isArray(entries) || !entries.every(valid)) {
     return NextResponse.json({ error: "Ungültige Einträge" }, { status: 400 });
   }
-  savePositions(entries as PositionEntry[]);
+  // Copy the known fields only: object keys become column names in upsert().
+  savePositions(entries.map(({ kind, ref, device, position }) => ({ kind, ref, device, position })));
   return NextResponse.json({ saved: entries.length });
 }
